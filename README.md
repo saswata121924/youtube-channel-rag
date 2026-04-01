@@ -7,8 +7,8 @@
 ## ✨ What It Does
 
 - **Indexes** an entire YouTube channel's transcripts into ChromaDB
-- **Embeds** chunks with OpenAI `text-embedding-3-small`
-- **Answers** natural-language questions using GPT-4o-mini + retrieved context
+- **Embeds** chunks with Google Gemini `gemini-embedding-001`
+- **Answers** natural-language questions using Gemini 2.5 Flash + retrieved context
 - **Cites** source videos with relevance scores
 
 ## 🔍 Example Queries
@@ -27,9 +27,9 @@
 | Component | Tool |
 |-----------|------|
 | Transcript Fetcher | `youtube-transcript-api` + `yt-dlp` |
-| Embeddings | OpenAI `text-embedding-3-small` |
+| Embeddings | Google `gemini-embedding-001` |
 | Vector Store | ChromaDB (persistent, local) |
-| LLM | `gpt-4o-mini` |
+| LLM | `gemini-2.5-flash` |
 | Frontend | Streamlit |
 
 ---
@@ -51,7 +51,7 @@ pip install -r requirements.txt
 
 ```bash
 cp .env.example .env
-# Edit .env and paste your OpenAI API key
+# Edit .env and paste your Google API key (optional, can also be set in UI)
 ```
 
 ### 3. Run the app
@@ -67,7 +67,7 @@ Open `http://localhost:8501` in your browser.
 ## 🎮 Usage
 
 ### Step 1 — Configure
-Paste your **OpenAI API key** in the sidebar.
+Paste your **Google API key** in the sidebar.
 
 ### Step 2 — Ingest a channel
 Enter a YouTube channel URL (e.g. `https://www.youtube.com/@AndrejKarpathy`) and click **Start Ingestion**.
@@ -84,7 +84,7 @@ The pipeline will:
 Type any question and click **Ask →**. The app will:
 1. Embed your query
 2. Retrieve top-8 relevant chunks (cosine similarity)
-3. Feed context + question to GPT-4o-mini
+3. Feed context + question to Gemini 2.5 Flash
 4. Return a cited answer with source video links
 
 ---
@@ -113,8 +113,8 @@ youtube-rag/
 | Chunk overlap | 50 tokens | Overlap between chunks |
 | Top-K retrieval | 8 chunks | Chunks sent to LLM |
 | Max videos | 50 | Videos to index per run |
-| Embed model | `text-embedding-3-small` | ~$0.02 / 1M tokens |
-| LLM | `gpt-4o-mini` | Fast and cheap |
+| Embed model | `gemini-embedding-001` | ~$0.00 / 1M tokens (Free tier) |
+| LLM | `gemini-2.5-flash` | Fast and capable |
 
 ---
 
